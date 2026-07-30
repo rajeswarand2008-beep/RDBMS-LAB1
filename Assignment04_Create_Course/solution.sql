@@ -1,24 +1,17 @@
--- -- Create Course table
+-- Create Course Table
 CREATE TABLE Course (
-    CourseID NUMBER(5) PRIMARY KEY,
-    CourseName VARCHAR2(50),
-    Credits NUMBER(2),
-    DepartmentID NUMBER(5)
+    CourseID INT PRIMARY KEY,
+    CourseName VARCHAR(100),
+    Credits INT,
+    DepartmentID INT
 );
 
--- Insert records
+-- Insert Records
 INSERT INTO Course (CourseID, CourseName, Credits, DepartmentID)
-VALUES (101, 'Database Management', 4, 10);
+VALUES
+(101, 'Database Management Systems', 4, 1),
+(102, 'Data Structures', 3, 2),
+(103, 'Computer Networks', 4, 3);
 
-INSERT INTO Course (CourseID, CourseName, Credits, DepartmentID)
-VALUES (102, 'Computer Networks', 3, 20);
-
-INSERT INTO Course (CourseID, CourseName, Credits, DepartmentID)
-VALUES (103, 'Operating Systems', 4, 30);
-
--- Display table structure
-DESC Course;Create Course table
-
--- Insert three records
-
--- Display structure
+-- Display Table Structure
+DESCRIBE Course;
