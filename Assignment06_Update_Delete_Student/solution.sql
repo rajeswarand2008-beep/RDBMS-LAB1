@@ -1,11 +1,18 @@
--- Create database if required
+CREATE TABLE Student (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50),
+    Department_id INT
+);
+INSERT INTO Student VALUES (1001, 'Arun', 101);
+INSERT INTO Student VALUES (1002, 'Kumar', 102);
+INSERT INTO Student VALUES (1003, 'Karthik', 101);
+INSERT INTO Student VALUES (1004, 'Ravi', 104);
 
--- Create Student table
+UPDATE Student
+SET Department_id = 103
+WHERE StudentName = 'Karthik';
 
--- Insert sample records
+DELETE FROM Student
+WHERE StudentID = 1002;
 
--- Update Karthik's DepartmentID
-
--- Delete StudentID 1002
-
--- Display all records
+SELECT * FROM Student;
