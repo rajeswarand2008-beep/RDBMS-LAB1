@@ -1,9 +1,9 @@
-CREATE TABLE Course (
-    CourseID INT(5) PRIMARY KEY,
-    CourseName VARCHAR(30) NOT NULL,
-    Credits INT(2) NOT NULL
-);
 
+CREATE TABLE Course (
+    CourseID NUMBER(5) PRIMARY KEY,
+    CourseName VARCHAR2(30),
+    Credits NUMBER(2)
+);
 
 INSERT INTO Course VALUES (201, 'Database Systems', 4);
 INSERT INTO Course VALUES (202, 'Data Structures', 3);
@@ -11,10 +11,38 @@ INSERT INTO Course VALUES (203, 'Mathematics', 4);
 
 
 CREATE TABLE Enrollment (
-    EnrollmentID INT(5) PRIMARY KEY,
-    StudentID INT(5) NOT NULL,
-    CourseID INT(5),
-    FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
+    EnrollmentID NUMBER(5) PRIMARY KEY,
+    StudentID NUMBER(5),
+    CourseID NUMBER(5)
 );
 
-SELECT * FROM Course;
+
+INSERT INTO Enrollment VALUES (1, 1001, 201);
+INSERT INTO Enrollment VALUES (2, 1001, 202);
+INSERT INTO Enrollment VALUES (3, 1002, 203);
+INSERT INTO Enrollment VALUES (4, 1003, 201);
+
+COMMIT;
+
+
+SELECT
+    Course.CourseID,
+    Course.CourseName,
+    Course.Credits,
+    Enrollment.EnrollmentID,
+    Enrollment.StudentID
+FROM Course
+LEFT JOIN Enrollment
+ON Course.CourseID = Enrollment.CourseID;
+
+
+
+SELECT
+    Course.CourseID,
+    Course.CourseName,
+    Course.Credits,
+    Enrollment.EnrollmentID,
+    Enrollment.StudentID
+FROM Course
+RIGHT JOIN Enrollment
+ON Course.CourseID = Enrollment.CourseID;
